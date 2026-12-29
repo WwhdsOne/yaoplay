@@ -3,6 +3,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
+    paths-ignore: ['README.md', 'docs/**', 'macos/**']
 
 permissions:
   contents: read
@@ -25,6 +26,12 @@ jobs:
             ninja:p openssl:p opus:p pkgconf:p protobuf:p python:p python-protobuf:p sdl2-compat:p
       - name: Install Rust for MinGW
         run: rustup toolchain install stable-x86_64-pc-windows-gnu --profile minimal
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2
+        env:
+          RUSTUP_TOOLCHAIN: stable-x86_64-pc-windows-gnu
+        with:
+          cache-bin: false
+          cache-on-failure: true
       - name: Build
         shell: msys2 {0}
         run: bash windows/build.sh

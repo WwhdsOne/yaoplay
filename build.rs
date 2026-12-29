@@ -5,12 +5,20 @@ fn main() {
     println!("cargo:rerun-if-changed=windows/yaoplay.manifest");
     println!("cargo:rerun-if-changed=windows/yaoplay.ico");
     println!("cargo:rerun-if-env-changed=PYTHON");
-    println!("cargo:rerun-if-env-changed=YAOPLAY_BASH");
-    let built = Command::new(std::env::var_os("YAOPLAY_BASH").unwrap_or_else(|| "bash".into()))
-        .arg("native/build.sh")
-        .status()
-        .expect("需要 bash");
-    assert!(built.success(), "构建 libchiaki 失败");
+    let windows = std::env::var("CARGO_CFG_TARGET_OS").unwrap() == "windows";
+    if windows {
+        println!("cargo:rerun-if-changed=target/chiaki/flags");
+        assert!(
+            std::path::Path::new("target/chiaki/flags").exists(),
+            "Run bash windows/build.sh from MSYS2 UCRT64"
+        );
+    } else {
+        let built = Command::new("bash")
+            .arg("native/build.sh")
+            .status()
+            .expect("需要 bash");
+        assert!(built.success(), "构建 libchiaki 失败");
+    }
 
     let mut native = cc::Build::new();
     for flag in fs::read_to_string("target/chiaki/cflags").unwrap().lines() {
@@ -28,7 +36,7 @@ fn main() {
             panic!("未知链接参数 {flag}");
         }
     }
-    if std::env::var("CARGO_CFG_TARGET_OS").unwrap() == "windows" {
+    if windows {
         println!("cargo:rustc-link-arg-bin=yaoplay=target/chiaki/app.o");
     } else {
         for package in ["sdl2", "libavcodec", "libavutil"] {

@@ -21,7 +21,8 @@ fetch() {
     fi
     if [[ ! -e "$dir/.$2" ]]; then
         mkdir -p "$dir"
-        tar -xf "$file" -C "$dir" --strip-components=1
+        # Avoid drive-letter parsing and unneeded symlinks on Windows.
+        tar -xzf - -C "$dir" --strip-components=1 --exclude='*/switch/*' --exclude='*/spm_headers/*' < "$file"
         touch "$dir/.$2"
     fi
 }
