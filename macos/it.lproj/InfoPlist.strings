@@ -1,0 +1,3 @@
+CFBundleName = "YaoPlay";
+CFBundleDisplayName = "YaoPlay";
+NSLocalNetworkUsageDescription = "YaoPlay deve accedere alla rete locale per trovare la tua console PlayStation, associarsi alla console, riattivarla dalla modalità di riposo e ricevere il video e l’audio di gioco.";

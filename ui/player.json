@@ -1,0 +1,183 @@
+{
+  "遥映 YaoPlay": [
+    "YaoPlay", "YaoPlay", "YaoPlay", "YaoPlay", "YaoPlay", "YaoPlay", "YaoPlay", "YaoPlay"
+  ],
+  "正在连接": [
+    "Connecting", "接続中", "연결 중", "Connexion en cours", "Verbindung wird hergestellt",
+    "Conectando", "Conectando", "Connessione in corso"
+  ],
+  "请输入主机的 4 位登录密码": [
+    "Enter the console’s 4-digit login passcode",
+    "本体のログインパスコードを4桁で入力してください",
+    "본체의 로그인 패스코드 4자리를 입력하세요",
+    "Saisissez le code de connexion à 4 chiffres de la console",
+    "Gib den vierstelligen Anmeldecode der Konsole ein",
+    "Introduce el código de inicio de sesión de 4 dígitos de la consola",
+    "Digite o código de login de 4 dígitos do console",
+    "Inserisci il codice di accesso a 4 cifre della console"
+  ],
+  "登录密码错误，请重新输入 4 位数字": [
+    "Incorrect passcode. Enter the 4 digits again",
+    "パスコードが違います。4桁の数字を再入力してください",
+    "패스코드가 틀렸습니다. 4자리를 다시 입력하세요",
+    "Code incorrect. Saisissez à nouveau les 4 chiffres",
+    "Falscher Code. Gib die vier Ziffern erneut ein",
+    "Código incorrecto. Vuelve a introducir los 4 dígitos",
+    "Código incorreto. Digite os 4 dígitos novamente",
+    "Codice errato. Inserisci di nuovo le 4 cifre"
+  ],
+  "正在验证": [
+    "Verifying passcode", "パスコードを確認中", "패스코드 확인 중", "Vérification du code",
+    "Code wird geprüft", "Verificando código", "Verificando o código", "Verifica del codice in corso"
+  ],
+  "无法提交主机登录密码。": [
+    "Couldn’t send the login passcode to the console.",
+    "本体にログインパスコードを送信できませんでした。",
+    "본체에 로그인 패스코드를 보낼 수 없습니다.",
+    "Impossible d’envoyer le code de connexion à la console.",
+    "Der Anmeldecode konnte nicht an die Konsole gesendet werden.",
+    "No se pudo enviar el código de inicio de sesión a la consola.",
+    "Não foi possível enviar o código de login ao console.",
+    "Impossibile inviare il codice di accesso alla console."
+  ],
+  "主机当前画面不支持串流": [
+    "This screen can’t be streamed",
+    "この画面はリモートプレイで表示できません",
+    "현재 화면은 리모트 플레이로 볼 수 없습니다",
+    "Cet écran ne peut pas être diffusé",
+    "Dieser Bildschirm kann nicht übertragen werden",
+    "Esta pantalla no se puede transmitir",
+    "Não é possível transmitir esta tela",
+    "Questa schermata non può essere trasmessa"
+  ],
+  "主机拒绝了连接，请检查主机是否已开机并启用遥控游玩。": [
+    "The console refused the connection. Make sure it’s on and Remote Play is enabled.",
+    "本体が接続を拒否しました。本体の電源が入っていて、リモートプレイが有効になっていることを確認してください。",
+    "본체에서 연결을 거부했습니다. 본체 전원이 켜져 있고 리모트 플레이가 활성화되어 있는지 확인하세요.",
+    "La console a refusé la connexion. Vérifiez qu’elle est allumée et que la Lecture à distance est activée.",
+    "Die Konsole hat die Verbindung abgelehnt. Prüfe, ob sie eingeschaltet und Remote Play aktiviert ist.",
+    "La consola rechazó la conexión. Comprueba que esté encendida y que el Uso a distancia esté activado.",
+    "O console recusou a conexão. Verifique se ele está ligado e se o Uso remoto está ativado.",
+    "La console ha rifiutato la connessione. Verifica che sia accesa e che la Riproduzione remota sia attiva."
+  ],
+  "主机正在进行其他遥控游玩。": [
+    "Another Remote Play session is active on this console.",
+    "この本体では別のリモートプレイセッションが進行中です。",
+    "이 본체에서 다른 리모트 플레이 세션이 진행 중입니다.",
+    "Une autre session de Lecture à distance est en cours sur cette console.",
+    "Auf dieser Konsole läuft bereits eine andere Remote Play-Sitzung.",
+    "Ya hay otra sesión de Uso a distancia activa en esta consola.",
+    "Já há outra sessão de Uso remoto ativa neste console.",
+    "Su questa console è già attiva un’altra sessione di Riproduzione remota."
+  ],
+  "主机的遥控游玩协议版本不兼容。": [
+    "The console uses an incompatible version of the Remote Play protocol.",
+    "本体のリモートプレイのプロトコルバージョンに対応していません。",
+    "본체의 리모트 플레이 프로토콜 버전이 호환되지 않습니다.",
+    "La version du protocole de Lecture à distance de la console est incompatible.",
+    "Die Protokollversion der Konsole für Remote Play ist nicht kompatibel.",
+    "La versión del protocolo de Uso a distancia de la consola no es compatible.",
+    "A versão do protocolo de Uso remoto do console é incompatível.",
+    "La versione del protocollo di Riproduzione remota della console non è compatibile."
+  ],
+  "串流已中断，请检查主机电源、网络连接和配对状态。": [
+    "The stream stopped. Check that the console is on, connected to the network and paired.",
+    "ストリーミングが中断されました。本体の電源、ネットワーク接続、ペアリング状況を確認してください。",
+    "스트리밍이 중단되었습니다. 본체 전원, 네트워크 연결 및 페어링 상태를 확인하세요.",
+    "La diffusion s’est interrompue. Vérifiez que la console est allumée, connectée au réseau et associée.",
+    "Die Übertragung wurde unterbrochen. Prüfe, ob die Konsole eingeschaltet, mit dem Netzwerk verbunden und gekoppelt ist.",
+    "Se interrumpió la transmisión. Comprueba que la consola esté encendida, conectada a la red y vinculada.",
+    "A transmissão foi interrompida. Verifique se o console está ligado, conectado à rede e emparelhado.",
+    "Lo streaming si è interrotto. Verifica che la console sia accesa, connessa alla rete e associata."
+  ],
+  "无法播放音频，请检查系统输出设备。": [
+    "Can’t play audio. Check your system’s audio output device.",
+    "音声を再生できません。システムの音声出力デバイスを確認してください。",
+    "오디오를 재생할 수 없습니다. 시스템의 오디오 출력 장치를 확인하세요.",
+    "Impossible de lire le son. Vérifiez le périphérique de sortie audio du système.",
+    "Audiowiedergabe fehlgeschlagen. Prüfe das Audioausgabegerät deines Systems.",
+    "No se puede reproducir el audio. Comprueba el dispositivo de salida de audio del sistema.",
+    "Não foi possível reproduzir o áudio. Verifique o dispositivo de saída de áudio do sistema.",
+    "Impossibile riprodurre l’audio. Controlla il dispositivo di uscita audio del sistema."
+  ],
+  "无法显示视频帧，请检查解码器和显示设备。": [
+    "Can’t display the video frame. Check the decoder and display.",
+    "映像フレームを表示できません。デコーダーとディスプレイを確認してください。",
+    "동영상 프레임을 표시할 수 없습니다. 디코더와 디스플레이를 확인하세요.",
+    "Impossible d’afficher l’image vidéo. Vérifiez le décodeur et l’écran.",
+    "Das Videobild kann nicht angezeigt werden. Prüfe den Decoder und den Bildschirm.",
+    "No se puede mostrar el fotograma. Comprueba el decodificador y la pantalla.",
+    "Não foi possível exibir o quadro de vídeo. Verifique o decodificador e a tela.",
+    "Impossibile visualizzare il fotogramma. Controlla il decodificatore e lo schermo."
+  ],
+  "播放器事件处理失败。": [
+    "The player couldn’t process events.",
+    "プレーヤーのイベント処理に失敗しました。",
+    "플레이어에서 이벤트를 처리하지 못했습니다.",
+    "Le lecteur n’a pas pu traiter les événements.",
+    "Der Player konnte die Ereignisse nicht verarbeiten.",
+    "El reproductor no pudo procesar los eventos.",
+    "O reprodutor não conseguiu processar os eventos.",
+    "Il lettore non ha potuto elaborare gli eventi."
+  ],
+  "串流参数无效。": [
+    "Invalid streaming settings.",
+    "ストリーミング設定が無効です。",
+    "스트리밍 설정이 올바르지 않습니다.",
+    "Les paramètres de diffusion ne sont pas valides.",
+    "Ungültige Streaming-Einstellungen.",
+    "Los ajustes de transmisión no son válidos.",
+    "As configurações de transmissão são inválidas.",
+    "Le impostazioni di streaming non sono valide."
+  ],
+  "无法初始化串流协议。": [
+    "Couldn’t initialize the streaming protocol.",
+    "ストリーミングプロトコルを初期化できませんでした。",
+    "스트리밍 프로토콜을 초기화할 수 없습니다.",
+    "Impossible d’initialiser le protocole de diffusion.",
+    "Das Streaming-Protokoll konnte nicht initialisiert werden.",
+    "No se pudo inicializar el protocolo de transmisión.",
+    "Não foi possível inicializar o protocolo de transmissão.",
+    "Impossibile inizializzare il protocollo di streaming."
+  ],
+  "无法初始化播放器窗口或音频设备。": [
+    "Couldn’t open the player window or audio device.",
+    "プレーヤーのウィンドウまたはオーディオデバイスを初期化できませんでした。",
+    "플레이어 창 또는 오디오 장치를 초기화할 수 없습니다.",
+    "Impossible d’initialiser la fenêtre du lecteur ou le périphérique audio.",
+    "Das Player-Fenster oder das Audiogerät konnte nicht initialisiert werden.",
+    "No se pudo inicializar la ventana del reproductor o el dispositivo de audio.",
+    "Não foi possível inicializar a janela do reprodutor ou o dispositivo de áudio.",
+    "Impossibile inizializzare la finestra del lettore o il dispositivo audio."
+  ],
+  "无法初始化 H.264 解码器。": [
+    "Couldn’t initialize the H.264 decoder.",
+    "H.264デコーダーを初期化できませんでした。",
+    "H.264 디코더를 초기화할 수 없습니다.",
+    "Impossible d’initialiser le décodeur H.264.",
+    "Der H.264-Decoder konnte nicht initialisiert werden.",
+    "No se pudo inicializar el decodificador H.264.",
+    "Não foi possível inicializar o decodificador H.264.",
+    "Impossibile inizializzare il decodificatore H.264."
+  ],
+  "无法初始化串流会话。": [
+    "Couldn’t set up the streaming session.",
+    "ストリーミングセッションを初期化できませんでした。",
+    "스트리밍 세션을 초기화할 수 없습니다.",
+    "Impossible de préparer la session de diffusion.",
+    "Die Streaming-Sitzung konnte nicht eingerichtet werden.",
+    "No se pudo preparar la sesión de transmisión.",
+    "Não foi possível preparar a sessão de transmissão.",
+    "Impossibile preparare la sessione di streaming."
+  ],
+  "无法启动串流会话。": [
+    "Couldn’t start the streaming session.",
+    "ストリーミングセッションを開始できませんでした。",
+    "스트리밍 세션을 시작할 수 없습니다.",
+    "Impossible de démarrer la session de diffusion.",
+    "Die Streaming-Sitzung konnte nicht gestartet werden.",
+    "No se pudo iniciar la sesión de transmisión.",
+    "Não foi possível iniciar a sessão de transmissão.",
+    "Impossibile avviare la sessione di streaming."
+  ]
+}

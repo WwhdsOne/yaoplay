@@ -1,0 +1,3 @@
+CFBundleName = "YaoPlay";
+CFBundleDisplayName = "YaoPlay";
+NSLocalNetworkUsageDescription = "YaoPlay needs local network access to find, pair with, and wake your PlayStation console and receive game video and audio.";

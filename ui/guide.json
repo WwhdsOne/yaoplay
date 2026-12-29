@@ -1,0 +1,110 @@
+{
+  "配对主机": ["Pair a console", "本体をペアリング", "본체 페어링", "Associer une console", "Konsole koppeln", "Vincular una consola", "Parear console", "Associa una console"],
+  "主机型号": ["Console model", "本体のモデル", "본체 모델", "Modèle de console", "Konsolenmodell", "Modelo de consola", "Modelo do console", "Modello di console"],
+  "主机 IP 地址": ["Console IP address", "本体のIPアドレス", "본체 IP 주소", "Adresse IP de la console", "IP-Adresse der Konsole", "Dirección IP de la consola", "Endereço IP do console", "Indirizzo IP della console"],
+  "PSN 账号 ID": ["PSN account ID", "PSNアカウントID", "PSN 계정 ID", "ID du compte PSN", "PSN-Konto-ID", "ID de cuenta de PSN", "ID da conta da PSN", "ID account PSN"],
+  "Base64 或十进制数字，并非昵称": [
+    "Base64 or decimal ID, not your nickname",
+    "ニックネームではなくBase64または10進数のID",
+    "닉네임 대신 Base64 또는 10진수 ID 입력",
+    "ID en Base64 ou en décimal, pas votre pseudo",
+    "ID in Base64 oder als Dezimalzahl, kein Spitzname",
+    "ID en Base64 o decimal, no tu apodo",
+    "ID em Base64 ou decimal, não o apelido",
+    "ID in Base64 o decimale, non il soprannome"
+  ],
+  "8 位配对码": ["8-digit pairing code", "8桁のペアリングコード", "8자리 페어링 코드", "Code d’association à 8 chiffres", "8-stelliger Kopplungscode", "Código de vinculación de 8 dígitos", "Código de pareamento de 8 dígitos", "Codice di associazione a 8 cifre"],
+  "主机上显示的 8 位数字": ["8 digits shown on the console", "本体に表示される8桁の数字", "본체에 표시된 숫자 8자리", "Les 8 chiffres affichés sur la console", "8 Ziffern vom Konsolenbildschirm", "Los 8 dígitos que muestra la consola", "Os 8 dígitos exibidos no console", "Le 8 cifre mostrate sulla console"],
+  "开始配对": ["Pair", "ペアリング", "페어링", "Associer", "Koppeln", "Vincular", "Parear", "Associa"],
+  "查看帮助": ["View help", "ヘルプを見る", "도움말 보기", "Voir l’aide", "Hilfe anzeigen", "Ver ayuda", "Ver ajuda", "Mostra guida"],
+  "连接帮助": ["Connection help", "接続ガイド", "연결 도움말", "Aide à la connexion", "Verbindungshilfe", "Ayuda de conexión", "Ajuda de conexão", "Guida alla connessione"],
+  "01　开启遥控游玩": ["01　Enable Remote Play", "01　リモートプレイを有効にする", "01　리모트 플레이 활성화", "01　Activer la lecture à distance", "01　Remote Play aktivieren", "01　Activa el Uso a distancia", "01　Ative o Uso remoto", "01　Attiva la Riproduzione remota"],
+  "让 Mac 与主机处于同一局域网，并允许遥映访问本地网络。搜索不到主机时，可以在主机的网络设置中查看 IP 地址，然后手动添加。": [
+    "Connect your Mac and console to the same local network and allow YaoPlay to access it. If the console doesn’t appear, find its IP address in its network settings and add it manually.",
+    "Macと本体を同じネットワークに接続し、YaoPlayにローカルネットワークへのアクセスを許可してください。本体が見つからない場合は、本体のネットワーク設定でIPアドレスを確認し、手動で追加できます。",
+    "Mac과 본체를 같은 네트워크에 연결하고 YaoPlay의 로컬 네트워크 접근을 허용하세요. 본체가 검색되지 않으면 본체의 네트워크 설정에서 IP 주소를 확인해 직접 추가하세요.",
+    "Connectez votre Mac et votre console au même réseau local et autorisez YaoPlay à y accéder. Si la console n’apparaît pas, vérifiez son adresse IP dans ses paramètres réseau et ajoutez-la manuellement.",
+    "Verbinde deinen Mac und deine Konsole mit demselben lokalen Netzwerk und erlaube YaoPlay den Zugriff darauf. Falls die Konsole nicht angezeigt wird, sieh in ihren Netzwerkeinstellungen nach der IP-Adresse und füge sie manuell hinzu.",
+    "Conecta el Mac y la consola a la misma red local y permite que YaoPlay acceda a ella. Si la consola no aparece, busca su dirección IP en los ajustes de red de la consola y añádela manualmente.",
+    "Conecte o Mac e o console à mesma rede local e permita que o YaoPlay acesse essa rede. Se o console não aparecer, consulte o endereço IP nas configurações de rede do console e adicione-o manualmente.",
+    "Collega il Mac e la console alla stessa rete locale e consenti a YaoPlay di accedervi. Se la console non compare, cerca il suo indirizzo IP nelle impostazioni di rete della console e aggiungila manualmente."
+  ],
+  "02　获取账号 ID 和配对码": [
+    "02　Find your account ID and pairing code",
+    "02　アカウントIDとペアリングコードを確認する",
+    "02　계정 ID 및 페어링 코드 확인",
+    "02　Trouver l’ID du compte et le code d’association",
+    "02　Konto-ID und Kopplungscode ermitteln",
+    "02　Busca tu ID de cuenta y el código de vinculación",
+    "02　Obtenha o ID da conta e o código de pareamento",
+    "02　Trova l’ID account e il codice di associazione"
+  ],
+  "使用与你的主机用户对应的 PSN 账号 ID。可从已有的 Chiaki 配置中复制，或在电脑上运行 chiaki-ng 的 scripts/psn-account-id.py 获取。遥映无需 PSN 密码。": [
+    "Use the PSN account ID linked to your console profile. Copy it from your existing Chiaki settings or run scripts/psn-account-id.py from chiaki-ng on your computer. YaoPlay doesn’t need your PSN password.",
+    "本体のユーザーに紐づくPSNアカウントIDを使います。既存のChiakiの設定からコピーするか、パソコンでchiaki-ngの scripts/psn-account-id.py を実行して取得してください。YaoPlayにPSNのパスワードを入力する必要はありません。",
+    "본체 사용자와 연결된 PSN 계정 ID를 사용하세요. 기존 Chiaki 설정에서 복사하거나 컴퓨터에서 chiaki-ng의 scripts/psn-account-id.py를 실행해 확인할 수 있습니다. YaoPlay에는 PSN 비밀번호가 필요하지 않습니다.",
+    "Utilisez l’ID du compte PSN associé à votre profil sur la console. Copiez-le depuis vos paramètres Chiaki ou exécutez scripts/psn-account-id.py de chiaki-ng sur votre ordinateur. YaoPlay n’a pas besoin de votre mot de passe PSN.",
+    "Verwende die ID des PSN-Kontos, das mit deinem Konsolenprofil verknüpft ist. Kopiere sie aus deinen Chiaki-Einstellungen oder führe scripts/psn-account-id.py aus dem Projekt chiaki-ng auf deinem Computer aus. YaoPlay benötigt dein PSN-Passwort nicht.",
+    "Usa el ID de la cuenta de PSN vinculada a tu perfil de la consola. Cópialo de los ajustes de Chiaki o ejecuta scripts/psn-account-id.py de chiaki-ng en tu ordenador. YaoPlay no necesita tu contraseña de PSN.",
+    "Use o ID da conta da PSN vinculada ao seu perfil no console. Copie o ID das configurações do Chiaki ou execute scripts/psn-account-id.py do chiaki-ng no computador. O YaoPlay não precisa da sua senha da PSN.",
+    "Usa l’ID dell’account PSN collegato al tuo profilo sulla console. Copialo dalle impostazioni di Chiaki o esegui scripts/psn-account-id.py di chiaki-ng sul computer. YaoPlay non richiede la password di PSN."
+  ],
+  "PS5　设置 → 系统 → 遥控游玩 → 连接设备": [
+    "PS5　Settings → System → Remote Play → Link Device",
+    "PS5　設定 → システム → リモートプレイ → 機器をリンク",
+    "PS5　설정 → 시스템 → 리모트 플레이 → 기기 연결",
+    "PS5　Paramètres → Système → Lecture à distance → Associer un périphérique",
+    "PS5　Einstellungen → System → Remote Play → Gerät verknüpfen",
+    "PS5　Ajustes → Sistema → Uso a distancia → Vincular dispositivo",
+    "PS5　Configurações → Sistema → Uso remoto → Vincular dispositivo",
+    "PS5　Impostazioni → Sistema → Riproduzione remota → Associa dispositivo"
+  ],
+  "PS4　设置 → 遥控游玩连接设置 → 添加设备": [
+    "PS4　Settings → Remote Play Connection Settings → Add Device",
+    "PS4　設定 → リモートプレイ接続設定 → 機器を登録する",
+    "PS4　설정 → 리모트 플레이 접속 설정 → 기기 등록하기",
+    "PS4　Paramètres → Paramètres de connexion de la lecture à distance → Ajouter un périphérique",
+    "PS4　Einstellungen → Remote-Play-Verbindungseinstellungen → Gerät hinzufügen",
+    "PS4　Ajustes → Ajustes de conexión del Uso a distancia → Añadir dispositivo",
+    "PS4　Configurações → Configurações de conexão para o Uso remoto → Adicionar dispositivo",
+    "PS4　Impostazioni → Impostazioni della connessione di Riproduzione remota → Aggiungi dispositivo"
+  ],
+  "03　配对并开始串流": ["03　Pair and start streaming", "03　ペアリングしてストリーミングを開始する", "03　페어링 후 스트리밍 시작", "03　Associer la console et lancer le streaming", "03　Koppeln und Streaming starten", "03　Vincula la consola e inicia la transmisión", "03　Pareie o console e inicie a transmissão", "03　Associa la console e avvia lo streaming"],
+  "输入屏幕上显示的 8 位数字。配对后，在「管理主机」中可唤醒待机主机。请先在主机的省电设置中允许待机时联网和通过网络启动。": [
+    "Enter the 8 digits shown on the console screen. After pairing, you can wake the console from rest mode under Manage consoles. In the console’s power saving settings, first enable internet access in rest mode and allow the console to turn on over the network.",
+    "本体の画面に表示された8桁の数字を入力してください。ペアリング後は「本体を管理」からスタンバイモードの本体を起動できます。あらかじめ本体の省電力設定で、待機中のインターネット接続とネットワーク経由の起動を有効にしてください。",
+    "본체 화면에 표시된 숫자 8자리를 입력하세요. 페어링 후에는 ‘본체 관리’에서 대기 모드인 본체를 켤 수 있습니다. 먼저 본체 절전 설정에서 대기 모드 중 인터넷 연결 유지와 네트워크를 통한 전원 켜기를 허용하세요.",
+    "Saisissez les 8 chiffres affichés à l’écran. Une fois la console associée, vous pouvez la sortir du mode repos dans « Gérer les consoles ». Dans les paramètres de gestion de l’alimentation, activez au préalable la connexion Internet en mode repos et la mise sous tension depuis le réseau.",
+    "Gib die 8 Ziffern vom Bildschirm ein. Nach dem Koppeln kannst du die Konsole unter „Konsolen verwalten“ aus dem Ruhemodus wecken. Aktiviere dafür zuerst in den Energiespar-Einstellungen der Konsole die Internetverbindung im Ruhemodus und das Einschalten über das Netzwerk.",
+    "Introduce los 8 dígitos de la pantalla. Tras vincular la consola, puedes activarla desde el modo de reposo en «Gestionar consolas». Primero, en los ajustes de ahorro de energía, permite que la consola siga conectada a Internet en reposo y se encienda desde la red.",
+    "Digite os 8 dígitos exibidos na tela. Após o pareamento, você pode tirar o console do modo de repouso em “Gerenciar consoles”. Primeiro, nas configurações de economia de energia, permita que o console permaneça conectado à internet em repouso e seja ligado pela rede.",
+    "Inserisci le 8 cifre mostrate sullo schermo. Dopo l’associazione puoi riattivare la console dalla modalità di riposo in «Gestisci console». Prima, nelle impostazioni di risparmio energetico, abilita la connessione a Internet in modalità di riposo e l’accensione dalla rete."
+  ],
+  "遥映 YaoPlay　v@VERSION@　·　基于 chiaki-ng": [
+    "YaoPlay　v@VERSION@　·　Based on chiaki-ng",
+    "YaoPlay　v@VERSION@　·　chiaki-ng をベースに開発",
+    "YaoPlay　v@VERSION@　·　chiaki-ng 기반",
+    "YaoPlay　v@VERSION@　·　Basé sur chiaki-ng",
+    "YaoPlay　v@VERSION@　·　Basiert auf chiaki-ng",
+    "YaoPlay　v@VERSION@　·　Basado en chiaki-ng",
+    "YaoPlay　v@VERSION@　·　Baseado no chiaki-ng",
+    "YaoPlay　v@VERSION@　·　Basato su chiaki-ng"
+  ],
+  "按键指南": ["Controls", "操作ガイド", "조작 가이드", "Commandes", "Steuerung", "Controles", "Controles", "Comandi"],
+  "可直接使用已连接的手柄，或在串流窗口中使用键盘。": [
+    "Use a connected controller or the keyboard in the streaming window.",
+    "接続済みのコントローラーのほか、ストリーミング画面ではキーボードも使えます。",
+    "연결된 컨트롤러를 사용하거나 스트리밍 창에서 키보드로 조작하세요.",
+    "Utilisez une manette connectée ou le clavier dans la fenêtre de streaming.",
+    "Nutze einen verbundenen Controller oder die Tastatur im Streaming-Fenster.",
+    "Usa un mando conectado o el teclado en la ventana de transmisión.",
+    "Use um controle conectado ou o teclado na janela de transmissão.",
+    "Usa un controller collegato o la tastiera nella finestra di streaming."
+  ],
+  "左 / 右摇杆": ["Left / right stick", "左 / 右スティック", "왼쪽 / 오른쪽 스틱", "Joystick gauche / droit", "Linker / rechter Stick", "Joystick izquierdo / derecho", "Analógico esquerdo / direito", "Levetta sinistra / destra"],
+  "十字键": ["D-pad", "方向キー", "방향키", "Touches directionnelles", "Steuerkreuz", "Cruceta", "Direcional", "Tasti direzionali"],
+  "回车或空格　/　退格": ["Enter or Space　/　Backspace", "Enterまたはスペース　/　Backspace", "Enter 또는 스페이스　/　Backspace", "Entrée ou espace　/　Retour arrière", "Enter oder Leertaste　/　Rücktaste", "Intro o espacio　/　Retroceso", "Enter ou espaço　/　Backspace", "Invio o spazio　/　Backspace"],
+  "选项 / 分享": ["Options / Share", "オプション / シェア", "옵션 / 공유", "Options / Partage", "Optionen / Teilen", "Opciones / Compartir", "Opções / Compartilhar", "Opzioni / Condividi"],
+  "触摸板按下 / PS 键": ["Touchpad click / PS button", "タッチパッド押し込み / PSボタン", "터치패드 누르기 / PS 버튼", "Clic du pavé tactile / Touche PS", "Touchpad drücken / PS-Taste", "Pulsar panel táctil / Botón PS", "Pressionar touchpad / Botão PS", "Pressione touch pad / Tasto PS"],
+  "切换全屏 / 结束串流": ["Toggle full screen / End stream", "全画面切替 / ストリーミング終了", "전체 화면 전환 / 스트리밍 종료", "Plein écran / Arrêter le streaming", "Vollbild umschalten / Stream beenden", "Pantalla completa / Fin de transmisión", "Tela cheia / Encerrar transmissão", "Schermo intero / Termina streaming"]
+}

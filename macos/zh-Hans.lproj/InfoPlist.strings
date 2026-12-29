@@ -1,0 +1,3 @@
+CFBundleName = "遥映 YaoPlay";
+CFBundleDisplayName = "遥映 YaoPlay";
+NSLocalNetworkUsageDescription = "遥映需要访问局域网，以发现、配对和唤醒你的 PlayStation 主机，并接收游戏画面与声音。";

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>CFBundleIdentifier</key><string>app.yaoplay.desktop</string>
+    <key>CFBundleName</key><string>遥映 YaoPlay</string>
+    <key>CFBundleDisplayName</key><string>遥映 YaoPlay</string>
+    <key>CFBundleExecutable</key><string>yaoplay</string>
+    <key>CFBundleIconFile</key><string>YaoPlay.icns</string>
+    <key>CFBundlePackageType</key><string>APPL</string>
+    <key>CFBundleShortVersionString</key><string>@VERSION@</string>
+    <key>CFBundleVersion</key><string>@VERSION@</string>
+    <key>CFBundleDevelopmentRegion</key><string>zh-Hans</string>
+    <key>NSHighResolutionCapable</key><true/>
+    <key>NSLocalNetworkUsageDescription</key>
+    <string>遥映需要访问局域网，以发现、配对和唤醒你的 PlayStation 主机，并接收游戏画面与声音。</string>
+</dict>
+</plist>

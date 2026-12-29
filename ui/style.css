@@ -1,0 +1,138 @@
+:root {
+  color-scheme: dark;
+  --ink: #15161b;
+  --paper: #f9f7f5;
+  --orange: #ff7549;
+  --muted: #aaaab5;
+  --border: #35363e;
+  font: 15px/1.5 -apple-system, "PingFang SC", sans-serif;
+  background: var(--ink);
+  color: var(--paper);
+  -webkit-user-select: none;
+  user-select: none;
+}
+* { box-sizing: border-box }
+[hidden], .icons { display: none !important }
+body, h1, h2, h3, p, dl, dd { margin: 0 }
+main { max-width: 1272px; margin: auto; padding: 0 clamp(24px,4vw,52px) 32px }
+button, input, select { color: inherit; font: inherit; border: none; background: transparent; margin: 0 }
+button, label, select, input[type=checkbox] { cursor: pointer }
+button, nav, .brand, .actions, .eyebrow, header, .section-title, .option, .option > :first-child, .device { display: flex; align-items: center }
+button { justify-content: center; font-weight: 550; gap: 8px; padding: 9px 12px; font-size: 14px; border-radius: 10px; color: #c9cad1; transition: background .15s, color .15s }
+button:hover { background: #ffffff0a; color: white }
+button:active { transform: translateY(1px) }
+button:disabled { opacity: .55; cursor: wait; transform: none }
+:focus-visible, .segment label:has(input:focus-visible) { outline: 2px solid #ffb595; outline-offset: 2px }
+svg:not(.art) { width: 19px; height: 19px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; flex: none }
+header { height: clamp(67px,12vh,88px); justify-content: space-between }
+nav { gap: 8px; margin-right: -12px }
+.brand { font-size: 21px; font-weight: 750; letter-spacing: 1px }
+.brand b { font: 700 22px/1.1 "Avenir Next", sans-serif; letter-spacing: -.6px; margin-left: 9px }
+.brand svg:not(.art) { width: 40px; height: 36px; stroke-width: 6.5; color: var(--orange); margin: 0 8px 0 -4px }
+#hero {
+  isolation: isolate; position: relative; display: flex; align-items: center;
+  overflow: hidden; height: clamp(245px,45vh,min(37vw,408px)); border-radius: 22px;
+  background: #24232c; box-shadow: 0 12px 22px -18px #0008;
+}
+#hero::after { content: ""; position: absolute; inset: 0; box-shadow: inset 0 0 0 1px #ffffff16; pointer-events: none; border-radius: inherit }
+.art { position: absolute; inset: 0 0 0 auto; width: 100%; height: 100%; z-index: -1 }
+.hero-text { padding-left: 5%; width: 50%; text-shadow: 0 2px 12px #17161b42 }
+.eyebrow { font: 700 14px "Avenir Next", sans-serif; letter-spacing: 1.7px; gap: 9px; color: #ff986f }
+.eyebrow svg { width: 23px; height: 23px }
+h1 { font-size: clamp(31px,4vw,47px); letter-spacing: .02em; font-weight: 750; line-height: 1.22; margin: 14px 0 10px }
+h1, #description, .device strong { overflow: hidden; white-space: nowrap; text-overflow: ellipsis }
+#description { color: #c6c5ce; font-size: clamp(13px,1.48vw,16px) }
+.actions { margin-top: clamp(23px,4.5vh,40px); gap: 13px }
+.actions button { padding: 12px 20px; font-size: 15px; border-radius: 11px; font-weight: 600 }
+.primary { background: var(--orange); color: #23130e; box-shadow: inset 0 1px #ffffff36 }
+.primary:hover { background: #ff936c; color: #21110e }
+.secondary { box-shadow: inset 0 0 0 1px #ffffff2a; background: #ffffff09; color: #f3f2f4 }
+.secondary:hover { background: #ffffff18 }
+.section-title { margin: clamp(18px,4.6vh,42px) 0 13px; gap: 14px }
+h2 { font-size: 21px; letter-spacing: .4px; font-weight: 650 }
+#saved { color: var(--muted); font-size: 13px }
+#defaults { margin-left: auto; margin-right: -10px; padding: 6px 10px; font-size: 13px }
+#defaults svg { width: 16px; height: 16px }
+#profile { display: grid; grid-template-columns: 1.17fr 1fr; background: #202127; border-radius: 16px; border: 1px solid #303137; padding: 0 26px }
+.option { justify-content: space-between; padding: clamp(15px,2.8vh,28px) 0; gap: 10px }
+.option:nth-child(odd) { padding-right: clamp(17px,3.5vw,40px) }
+.option:nth-child(even) { padding-left: clamp(17px,3.5vw,40px) }
+.option:nth-child(n+3) { border-top: 1px solid var(--border) }
+.option > :first-child { font-weight: 550; color: #e3e2e8; gap: 10px; white-space: nowrap }
+.option svg { color: #a7a8b5 }
+.segment, .select { display: flex; background: #15161b; border-radius: 10px; padding: 4px; position: relative }
+.segment label { text-align: center; position: relative; color: var(--muted); font-size: 14px; border-radius: 7px; min-width: clamp(50px,6vw,80px); padding: 5px 7px; font-variant-numeric: tabular-nums }
+.segment input { position: absolute; width: 100%; height: 100%; inset: 0; opacity: 0; cursor: pointer }
+.segment label:hover { color: white }
+.segment label:has(:checked) { background: #40312e; color: #ff946f; box-shadow: inset 0 0 0 1px #935740; font-weight: 600 }
+#rate-title + .segment label { min-width: clamp(72px,9vw,110px) }
+.select { width: calc(4 * clamp(50px,6vw,80px) + 8px); padding: 0; align-items: center }
+.select select { appearance: none; padding: 9px 35px 9px 15px; width: 100%; font-size: 14px; border-radius: inherit }
+.select svg { position: absolute; right: 12px; pointer-events: none; width: 15px }
+#fullscreen { appearance: none; width: 45px; height: 26px; border-radius: 20px; background: #484951; padding: 4px; transition: background .2s }
+#fullscreen::before { content: ""; display: block; width: 18px; height: 18px; border-radius: 50%; background: #fff; transition: transform .2s; box-shadow: 0 1px 3px #0003 }
+#fullscreen:checked { background: #ef6639 }
+#fullscreen:checked::before { transform: translateX(19px) }
+dialog { width: min(485px,92vw); max-height: 91vh; border-radius: 20px; padding: 28px; color: inherit; background: #23242c; border: 1px solid #3b3c44; box-shadow: 0 25px 110px #0006 }
+dialog::backdrop { background: #05050a99; -webkit-backdrop-filter: blur(5px); backdrop-filter: blur(5px) }
+dialog .close { position: absolute; right: 17px; top: 17px; padding: 8px }
+dialog h2 { margin: 0 36px 18px 0 }
+dialog .actions { margin-top: 22px }
+dialog .actions button { font-size: 14px; padding: 10px 16px }
+dialog p, footer { color: #c2c2cd; font-size: 14px; margin-top: 8px; line-height: 1.7; -webkit-user-select: text; user-select: text }
+dialog h3 { font-size: 16px; margin-top: 20px; color: #ff9875 }
+footer { color: var(--muted); margin-top: 16px; font-size: 12px }
+#pair label { display: block; font-size: 14px; margin: 14px 0 0 }
+#pair input, #pair select { display: block; width: 100%; border-radius: 9px; background: var(--ink); font-size: 15px; margin-top: 5px; padding: 9px 12px; height: 40px }
+#pair-error { color: #ffa58c }
+dl { display: grid; grid-template-columns: 1fr auto; margin-top: 18px; font-size: 14px }
+dt, dd, .device { padding: 9px 0; border-top: 1px solid var(--border) }
+dt { color: #c6c7cf }
+dd { text-align: right; font-weight: 550 }
+.device { gap: 2px }
+.device div { display: grid; margin-right: auto; min-width: 0 }
+.device span { font-size: 13px; color: var(--muted) }
+.device button { padding: 8px; flex: none; font-size: 13px }
+.device .primary { padding: 8px 13px }
+#toast { position: fixed; bottom: 18px; left: 50%; transform: translateX(-50%); padding: 12px 18px; background: #383842; border: 1px solid #ffffff2a; color: white; border-radius: 12px; box-shadow: 0 8px 24px #0004 }
+@media (max-width: 870px) {
+  #profile { padding: 0 17px; grid-template-columns: 1.22fr 1fr }
+  .option:nth-child(odd) { padding-right: 14px }
+  .option:nth-child(even) { padding-left: 14px }
+  .option > :first-child { font-size: 14px; gap: 6px }
+  .hero-text { width: 53% }
+  .actions button { padding: 11px 15px }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important } }
+.language { display: flex; position: relative; align-items: center; gap: 7px; color: #c9cad1; margin-left: 6px; padding: 0 10px 0 19px; border-left: 1px solid #ffffff20 }
+.language select { appearance: none; margin-left: -28px; padding: 6px 19px 6px 28px; font-size: 14px; field-sizing: content; max-width: 190px }
+.language svg { pointer-events: none }
+.language svg:last-child { width: 14px; margin-left: -22px }
+.language:hover { color: white }
+html:not(:lang(zh)) .brand span { display: none }
+html:not(:lang(zh)) .brand b { margin-left: 0 }
+html:not(:lang(zh)) .hero-text { width: 51%; padding-left: 4% }
+html:not(:lang(zh)) h1 { font-size: clamp(26px,3.55vw,42px); letter-spacing: -.02em }
+html:not(:lang(zh)) #description { white-space: normal; max-width: 400px; line-height: 1.45 }
+html:not(:lang(zh)) .actions { gap: 10px; margin-top: 22px }
+html:not(:lang(zh)) .actions button { font-size: 14px; padding: 11px 14px }
+html:not(:lang(zh)) .option > :first-child { white-space: normal }
+.device span { overflow-wrap: anywhere }
+@media (max-height: 630px) {
+  main { padding-bottom: 12px }
+  header { height: 60px }
+  .section-title { margin: 17px 0 9px }
+  .option { padding-block: 14px }
+}
+@media (max-width: 940px) {
+  html:not(:lang(zh)) #profile { gap: 0 24px; grid-template-columns: 1fr 1fr }
+  html:not(:lang(zh)) .option { align-items: start; padding: 10px 0; flex-direction: column; gap: 6px }
+  html:not(:lang(zh)) .option:last-child { flex-direction: row; align-items: center }
+  html:not(:lang(zh)) .option > :last-child:not(input) { width: 100% }
+  html:not(:lang(zh)) .segment label { flex: 1 }
+  html:not(:lang(zh)) .actions button { padding: 10px; font-size: 13px }
+  html:not(:lang(zh)) #paired svg { display: none }
+  nav { gap: 0 }
+  nav button { padding: 8px }
+  .language { padding-left: 12px }
+}

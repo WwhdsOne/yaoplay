@@ -1,0 +1,3 @@
+CFBundleName = "YaoPlay";
+CFBundleDisplayName = "YaoPlay";
+NSLocalNetworkUsageDescription = "YaoPlay は、PlayStation 本体の検出、ペアリング、スリープ解除と、ゲームの映像と音声の受信のために、ローカルネットワークにアクセスします。";
