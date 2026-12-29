@@ -312,8 +312,11 @@ int yao_play(const char *ip, int ps5, const unsigned char *regist_key, const uns
     SDL_RenderClear(p.renderer);
     SDL_RenderPresent(p.renderer);
     failure = yao_text("无法初始化 H.264 解码器。");
-    if (chiaki_ffmpeg_decoder_init(&p.decoder, &log, info.video_profile.codec, fps, "videotoolbox",
+    if (
+#ifdef __APPLE__
+        chiaki_ffmpeg_decoder_init(&p.decoder, &log, info.video_profile.codec, fps, "videotoolbox",
                                    NULL, frame_ready, &p) != CHIAKI_ERR_SUCCESS &&
+#endif
         chiaki_ffmpeg_decoder_init(&p.decoder, &log, info.video_profile.codec, fps, NULL,
                                    NULL, frame_ready, &p) != CHIAKI_ERR_SUCCESS)
         goto close_sdl;

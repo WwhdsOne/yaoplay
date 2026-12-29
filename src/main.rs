@@ -1,11 +1,15 @@
+#![cfg_attr(all(windows, not(test)), windows_subsystem = "windows")]
+
+#[cfg(all(windows, not(target_arch = "x86_64")))]
+compile_error!("YaoPlay requires Windows x64");
+
 mod console;
 mod discovery;
 mod language;
+#[cfg(windows)]
+mod windows;
 
 use console::{Console, Profile, State};
-use objc2::{MainThreadMarker, sel};
-use objc2_app_kit::{NSApplication, NSMenu, NSMenuItem};
-use objc2_foundation::NSString;
 use serde::Deserialize;
 use serde_json::{Value, json};
 use std::{env, net::Ipv4Addr, path::Path, process::Command, sync::mpsc, thread};
@@ -13,7 +17,6 @@ use tao::{
     dpi::LogicalSize,
     event::{Event, WindowEvent},
     event_loop::{ControlFlow, EventLoopBuilder},
-    platform::macos::WindowBuilderExtMacOS,
     window::{Theme, WindowBuilder},
 };
 
@@ -83,7 +86,7 @@ fn handle(path: &Path, request: Request) -> Result<Value, String> {
             state.save(path, None)?;
             let mut reply = json!(state);
             if Console::forget(&id).is_err() {
-                reply["warning"] = json!("配对记录已移除，但无法清理钥匙串。");
+                reply["warning"] = json!("配对记录已移除，但无法清理系统凭据。");
             }
             return Ok(reply);
         }
@@ -93,7 +96,7 @@ fn handle(path: &Path, request: Request) -> Result<Value, String> {
         }
         Request::Play { id } => {
             state.find(&id)?;
-            // SDL needs its own main thread on macOS. Only the console ID crosses argv.
+            // The SDL child shares no credentials on the command line.
             let output = Command::new(env::current_exe().map_err(|e| e.to_string())?)
                 .args(["--play", &id])
                 .stderr(std::process::Stdio::null())
@@ -114,7 +117,12 @@ fn handle(path: &Path, request: Request) -> Result<Value, String> {
     Ok(json!(state))
 }
 
+#[cfg(target_os = "macos")]
 fn install_menu(words: &std::collections::HashMap<String, String>) {
+    use objc2::{MainThreadMarker, sel};
+    use objc2_app_kit::{NSApplication, NSMenu, NSMenuItem};
+    use objc2_foundation::NSString;
+
     let text = |key: &str| NSString::from_str(words.get(key).map_or(key, String::as_str));
     let mtm = MainThreadMarker::new().unwrap();
     let bar = NSMenu::new(mtm);
@@ -151,9 +159,27 @@ fn install_menu(words: &std::collections::HashMap<String, String>) {
 }
 
 fn main() -> Result<(), Box<dyn std::error::Error>> {
+    let smoke = cfg!(windows) && env::var("YAOPLAY_SMOKE_TEST").as_deref() == Ok("1");
+    #[cfg(target_os = "macos")]
     let path = env::home_dir()
         .ok_or("找不到用户主目录")?
         .join("Library/Application Support/YaoPlay/state.json");
+    #[cfg(windows)]
+    let path = {
+        if !windows::supported() {
+            if !smoke {
+                windows::alert("YaoPlay 需要 Windows 10 或更高版本。\nYaoPlay requires Windows 10 or later.");
+            }
+            return Err("Unsupported Windows version".into());
+        }
+        let root = if smoke {
+            env::temp_dir().join(format!("yaoplay-smoke-{}", std::process::id()))
+        } else {
+            std::path::PathBuf::from(env::var_os("LOCALAPPDATA").ok_or("找不到用户主目录")?)
+                .join("YaoPlay")
+        };
+        root.join("state.json")
+    };
     let mut args = env::args().skip(1);
     if args.next().as_deref() == Some("--play") {
         let id = args.next().ok_or("需指定主机")?;
@@ -167,6 +193,8 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         return Ok(());
     }
 
+    #[cfg(windows)]
+    let mut context = wry::WebContext::new(Some(path.with_file_name("WebView2")));
     let events = EventLoopBuilder::<Value>::with_user_event().build();
     let proxy = events.create_proxy();
     let (tx, rx) = mpsc::channel::<String>();
@@ -177,30 +205,46 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
             };
             let result = serde_json::from_value(payload)
                 .map_err(|_| "请检查输入的主机地址和串流参数。".to_owned())
-                .and_then(|action| handle(&path, action));
+                .and_then(|action| {
+                    if smoke {
+                        return match action {
+                            Request::Load => Ok(json!(State::default())),
+                            _ => Err("Expected initial load".into()),
+                        };
+                    }
+                    handle(&path, action)
+                });
             if proxy.send_event(json!([serial, result])).is_err() {
                 break;
             }
         }
     });
 
-    let window = WindowBuilder::new()
-        .with_title("遥映 YaoPlay")
-        .with_title_hidden(true)
-        .with_titlebar_transparent(true)
+    let builder = WindowBuilder::new();
+    #[cfg(target_os = "macos")]
+    let builder = {
+        use tao::platform::macos::WindowBuilderExtMacOS;
+        builder.with_title_hidden(true).with_titlebar_transparent(true)
+    };
+    let window = builder.with_title("遥映 YaoPlay")
         .with_theme(Some(Theme::Dark))
         .with_background_color((21, 22, 27, 255))
         .with_inner_size(LogicalSize::new(1040, 680))
         .with_min_inner_size(LogicalSize::new(760, 560))
         .build(&events)?;
     let mut language = "zh-CN".to_owned();
+    #[cfg(target_os = "macos")]
     install_menu(&Default::default());
     let html = include_str!("../ui/index.html")
         .replace("/*STYLE*/", include_str!("../ui/style.css"))
         .replace("<!--ART-->", include_str!("../ui/art.svg"))
         .replace("/*SCRIPT*/", include_str!("../ui/app.js"))
         .replace("/*VERSION*/", env!("CARGO_PKG_VERSION"));
-    let webview = wry::WebViewBuilder::new()
+    #[cfg(target_os = "macos")]
+    let builder = wry::WebViewBuilder::new();
+    #[cfg(windows)]
+    let builder = wry::WebViewBuilder::new_with_web_context(&mut context);
+    let webview = builder
         .with_incognito(true)
         .with_background_color((21, 22, 27, 255))
         .with_html(html)
@@ -209,17 +253,27 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         .with_ipc_handler(move |req| {
             let _ = tx.send(req.into_body());
         })
-        .build(&window)?;
+        .build(&window);
+    #[cfg(windows)]
+    if let Err(e) = &webview && !smoke {
+        windows::alert(&format!("无法启动界面，请安装或更新 Microsoft Edge WebView2 Runtime。\nInstall or update Microsoft Edge WebView2 Runtime.\n{e}"));
+    }
+    let webview = webview?;
 
     events.run(move |event, _, control| {
         *control = ControlFlow::Wait;
         match event {
             Event::UserEvent(reply) => {
+                if smoke {
+                    *control = ControlFlow::ExitWithCode(i32::from(reply[1]["Ok"].is_null()));
+                    return;
+                }
                 if let Some(code) = reply[1]["Ok"]["language"].as_str()
                     && code != language
                     && language::LANGUAGES.contains(&code)
                 {
                     let words = language::translations(code, false);
+                    #[cfg(target_os = "macos")]
                     install_menu(&words);
                     window.set_title(
                         words
@@ -238,7 +292,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
             Event::WindowEvent {
                 event: WindowEvent::CloseRequested,
                 ..
-            } => *control = ControlFlow::Exit,
+            } => *control = ControlFlow::ExitWithCode(i32::from(smoke)),
             _ => (),
         }
     })

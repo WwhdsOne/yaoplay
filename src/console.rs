@@ -1,4 +1,5 @@
 use base64::{Engine, engine::general_purpose::STANDARD};
+#[cfg(target_os = "macos")]
 use security_framework::passwords::{
     delete_generic_password, get_generic_password, set_generic_password,
 };
@@ -8,13 +9,12 @@ use std::{
     fs,
     io::{ErrorKind, Write},
     net::Ipv4Addr,
-    os::unix::fs::OpenOptionsExt,
     path::Path,
     sync::OnceLock,
 };
 
+#[cfg(target_os = "macos")]
 const SERVICE: &str = "app.yaoplay.desktop";
-const KEY_ERROR: &str = "无法读取配对密钥，请允许钥匙串访问或重新配对。";
 
 unsafe extern "C" {
     fn chiaki_lib_init() -> c_int;
@@ -106,7 +106,7 @@ impl State {
             Err(e) if e.kind() == ErrorKind::NotFound => return Ok(Self::default()),
             Err(_) => return Err("无法读取遥映配置，请检查文件权限。".into()),
         };
-        let invalid = "遥映配置已损坏，请检查 Application Support/YaoPlay/state.json。";
+        let invalid = "遥映配置已损坏，请检查 YaoPlay 的 state.json 文件。";
         let state: Self = serde_json::from_slice(&bytes).map_err(|_| invalid)?;
         state.profile.validate()?;
         for host in &state.consoles {
@@ -122,21 +122,26 @@ impl State {
         let tmp = path.with_extension(format!("{}.tmp", std::process::id()));
         let error = "无法保存遥映配置，请检查磁盘空间和目录权限。";
         fs::create_dir_all(path.parent().unwrap()).map_err(|_| error)?;
-        let mut file = fs::OpenOptions::new()
-            .write(true)
-            .create_new(true)
-            .mode(0o600)
-            .open(&tmp)
-            .map_err(|_| error)?;
+        let mut options = fs::OpenOptions::new();
+        #[cfg(unix)]
+        std::os::unix::fs::OpenOptionsExt::mode(&mut options, 0o600);
+        let mut file = options.write(true).create_new(true).open(&tmp).map_err(|_| error)?;
         let data = serde_json::to_vec_pretty(self).expect("serializable state");
-        // Stage and flush metadata before changing an existing Keychain entry.
-        let mut commit = || -> Result<(), String> {
+        // Close the staged file before replacing it on Windows.
+        let commit = || -> Result<(), String> {
             file.write_all(&data)
                 .and_then(|_| file.sync_all())
                 .map_err(|_| error)?;
+            drop(file);
             if let Some(keys) = keys {
-                set_generic_password(SERVICE, &self.consoles[0].id, keys)
-                    .map_err(|_| "无法将配对密钥保存到 macOS 钥匙串。")?;
+                let id = &self.consoles[0].id;
+                #[cfg(target_os = "macos")]
+                let saved = set_generic_password(SERVICE, id, keys).is_ok();
+                #[cfg(windows)]
+                let saved = crate::windows::save_keys(id, keys);
+                if !saved {
+                    return Err("无法将配对密钥保存到系统凭据库。".into());
+                }
             }
             fs::rename(&tmp, path).map_err(|_| {
                 if keys.is_some() {
@@ -214,18 +219,24 @@ impl Console {
     }
 
     pub fn forget(id: &str) -> Result<(), String> {
-        match delete_generic_password(SERVICE, id) {
-            Ok(()) => Ok(()),
-            Err(e) if e.code() == -25300 => Ok(()), // errSecItemNotFound
-            Err(_) => Err("无法删除钥匙串中的配对密钥。".into()),
-        }
+        #[cfg(target_os = "macos")]
+        let removed = match delete_generic_password(SERVICE, id) {
+            Ok(()) => true,
+            Err(e) => e.code() == -25300, // errSecItemNotFound
+        };
+        #[cfg(windows)]
+        let removed = crate::windows::delete_keys(id);
+        removed.then_some(()).ok_or_else(|| "无法从系统凭据库删除配对密钥。".into())
     }
 
     fn keys(&self) -> Result<[u8; 32], String> {
-        get_generic_password(SERVICE, &self.id)
+        #[cfg(target_os = "macos")]
+        let keys = get_generic_password(SERVICE, &self.id)
             .ok()
-            .and_then(|v| v.try_into().ok())
-            .ok_or(KEY_ERROR.into())
+            .and_then(|v| v.try_into().ok());
+        #[cfg(windows)]
+        let keys = crate::windows::read_keys(&self.id);
+        keys.ok_or_else(|| "无法读取配对密钥，请允许访问系统凭据或重新配对。".into())
     }
 
     pub fn wake(&self) -> Result<(), String> {

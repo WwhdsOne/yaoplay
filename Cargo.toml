@@ -7,15 +7,26 @@ description = "遥映 YaoPlay · 局域网 PlayStation 串流客户端"
 
 [dependencies]
 base64 = "0.22"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tao = "0.38"
+wry = { version = "0.58", default-features = false, features = ["os-webview"] }
+
+[target.'cfg(target_os = "macos")'.dependencies]
 libc = "0.2"
 objc2 = "0.6"
 objc2-app-kit = { version = "0.3", default-features = false, features = ["NSApplication", "NSMenu", "NSMenuItem", "NSResponder"] }
 objc2-foundation = { version = "0.3", default-features = false, features = ["NSString"] }
 security-framework = "3"
-serde = { version = "1", features = ["derive"] }
-serde_json = "1"
-tao = "0.38"
-wry = { version = "0.58", default-features = false, features = ["os-webview"] }
+
+[target.'cfg(windows)'.dependencies]
+windows-sys = { version = "0.61", features = [
+    "Wdk_System_SystemServices",
+    "Win32_NetworkManagement_IpHelper",
+    "Win32_Security_Credentials",
+    "Win32_System_SystemInformation",
+    "Win32_UI_WindowsAndMessaging",
+] }
 
 [build-dependencies]
 cc = "1"

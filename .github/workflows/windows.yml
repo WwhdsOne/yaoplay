@@ -1,0 +1,46 @@
+name: Windows x64
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 35
+    steps:
+      - run: git config --global core.autocrlf false
+      - uses: actions/checkout@v6
+      - uses: msys2/setup-msys2@v2
+        with:
+          msystem: UCRT64
+          path-type: inherit
+          update: true
+          install: git diffutils zip
+          pacboy: >-
+            gcc:p cmake:p curl:p ffmpeg:p json-c:p libevent:p miniupnpc:p
+            ninja:p openssl:p opus:p pkgconf:p protobuf:p python:p python-protobuf:p sdl2-compat:p
+      - name: Install Rust for MinGW
+        run: rustup toolchain install stable-x86_64-pc-windows-gnu --profile minimal
+      - name: Build
+        shell: msys2 {0}
+        run: bash windows/build.sh
+      - name: Package
+        shell: msys2 {0}
+        run: bash windows/package.sh
+      - name: Launch the packaged app
+        timeout-minutes: 2
+        env:
+          YAOPLAY_SMOKE_TEST: "1"
+        run: |
+          Expand-Archive target/release/YaoPlay-v*-windows-x64.zip target/smoke
+          $app = Start-Process -FilePath target/smoke/YaoPlay.exe -PassThru -Wait
+          if ($app.ExitCode -ne 0) { throw "YaoPlay exited with $($app.ExitCode)" }
+      - uses: actions/upload-artifact@v4
+        with:
+          name: YaoPlay-windows-x64
+          path: target/release/YaoPlay-v*-windows-x64.zip
+          if-no-files-found: error
