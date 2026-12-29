@@ -44,7 +44,13 @@ jobs:
           YAOPLAY_SMOKE_TEST: "1"
         run: |
           Expand-Archive target/release/YaoPlay-v*-windows-x64.zip target/smoke
-          $app = Start-Process -FilePath target/smoke/YaoPlay.exe -PassThru -Wait
+          $app = Start-Process -FilePath target/smoke/YaoPlay.exe -PassThru
+          if (!$app.WaitForExit(45000)) {
+            Get-Process YaoPlay,msedgewebview2 -ErrorAction SilentlyContinue |
+              Format-Table Id, ProcessName, MainWindowTitle
+            $app.Kill($true)
+            throw "The app did not finish the initial WebView2 request in 45 seconds."
+          }
           if ($app.ExitCode -ne 0) { throw "YaoPlay exited with $($app.ExitCode)" }
       - uses: actions/upload-artifact@v4
         with:

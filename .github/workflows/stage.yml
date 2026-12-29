@@ -1,0 +1,49 @@
+name: Stage preview assets
+on:
+  workflow_dispatch:
+    inputs:
+      windows_run:
+        description: Successful Windows x64 workflow run ID
+        required: true
+        type: string
+
+permissions:
+  contents: write
+  actions: read
+
+jobs:
+  stage:
+    if: github.ref == 'refs/heads/main' && github.actor == github.repository_owner
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Verify draft and collect tested binaries
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN: ${{ inputs.windows_run }}
+        run: |
+          [[ $RUN =~ ^[0-9]+$ ]]
+          tag=v$(cargo pkgid | sed 's/^.*[#@]//')
+          echo "TAG=$tag" >> "$GITHUB_ENV"
+          test "$(gh release view "$tag" --json isDraft --jq .isDraft)" = true
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$RUN" | jq -e '
+            .conclusion == "success" and .head_branch == "main" and
+            .event == "push" and .path == ".github/workflows/windows.yml"'
+          gh run download "$RUN" -n YaoPlay-windows-x64 -D target/release
+          gh release download "$tag" -p "YaoPlay-$tag-macos-arm64.zip"
+      - name: Collect sources and calculate checksums
+        run: |
+          unzip -q "YaoPlay-$TAG-macos-arm64.zip" 'YaoPlay.app/Contents/Resources/Licenses/Homebrew/*'
+          python3 scripts/mac_sources.py YaoPlay.app/Contents/Resources/Licenses/Homebrew
+          python3 scripts/windows_sources.py "target/release/YaoPlay-$TAG-windows-x64.zip" > "target/release/YaoPlay-$TAG-windows-sources.txt"
+          bash scripts/sources.sh
+          (cd target/release; sha256sum YaoPlay-*; cd ../..; sha256sum "YaoPlay-$TAG-macos-arm64.zip") > target/SHA256SUMS.txt
+      - name: Upload to draft only
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          test "$(gh release view "$TAG" --json isDraft --jq .isDraft)" = true
+          gh release upload "$TAG" target/release/YaoPlay-* target/SHA256SUMS.txt --clobber

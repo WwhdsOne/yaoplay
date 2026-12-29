@@ -246,14 +246,22 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         .replace("/*SCRIPT*/", include_str!("../ui/app.js"))
         .replace("/*VERSION*/", env!("CARGO_PKG_VERSION"));
     #[cfg(target_os = "macos")]
-    let builder = wry::WebViewBuilder::new();
+    let builder = wry::WebViewBuilder::new().with_navigation_handler(|url| url == "about:blank");
     #[cfg(windows)]
-    let builder = wry::WebViewBuilder::new_with_web_context(&mut context);
+    let builder = {
+        // WebView2 can report NavigateToString as a data URI before committing about:blank.
+        let initial = std::cell::Cell::new(true);
+        wry::WebViewBuilder::new_with_web_context(&mut context).with_navigation_handler(
+            move |url| {
+                initial.replace(false)
+                    && (url == "about:blank" || url.starts_with("data:text/html;"))
+            },
+        )
+    };
     let webview = builder
         .with_incognito(true)
         .with_background_color((21, 22, 27, 255))
         .with_html(html)
-        .with_navigation_handler(|url| url == "about:blank")
         .with_new_window_req_handler(|_, _| wry::NewWindowResponse::Deny)
         .with_ipc_handler(move |req| {
             let _ = tx.send(req.into_body());

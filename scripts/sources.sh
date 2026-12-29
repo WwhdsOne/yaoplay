@@ -1,8 +1,9 @@
 #!/usr/bin/env bash
-# Run after building once, from the commit that will be tagged for release.
+# Run from the commit that will be tagged for release.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 out=target/release
+mkdir -p "$out" target/chiaki
 version=$(cargo pkgid | sed 's/^.*[#@]//')
 name="YaoPlay-v$version-sources"
 stage=$(mktemp -d "$out/src.XXXXXX")
@@ -21,4 +22,6 @@ while read -r project commit sha; do
     cp "$archive" "$root/target/chiaki/"
 done < <(awk '/^ *fetch / {print $2,$3,$4}' native/build.sh | sed "s/\"\\\$rev\"/$rev/")
 (cd "$root" && cargo metadata --offline --locked --format-version 1 >/dev/null)
-COPYFILE_DISABLE=1 tar --uid 0 --gid 0 --uname root --gname root -czf "$out/$name.tar.gz" -C "$stage" "$name"
+owner=(--uid 0 --gid 0 --uname root --gname root)
+if [[ "$OSTYPE" == linux* ]]; then owner=(--owner=0 --group=0); fi
+COPYFILE_DISABLE=1 tar "${owner[@]}" -czf "$out/$name.tar.gz" -C "$stage" "$name"

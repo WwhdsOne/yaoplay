@@ -56,7 +56,6 @@ Rust 测试包含本机回环 UDP 报文、配置、界面词条和播放器参�
 
 本项目移植和复用了 Chiaki 与 chiaki-ng 贡献者的代码，遵循 [GNU AGPL v3 和 OpenSSL 附加许可](../LICENSE)。构建时下载的第三方依赖保留各自的许可。遥映是独立的开源项目，与 Sony Interactive Entertainment 无隶属或认证关系。
 
-
 ## 发布源码
 
-在安装了 Cargo 和 macOS 命令行工具的构建机上执行 `bash scripts/sources.sh`，归档当前提交、Cargo 依赖和校验过的上游原生库源码。预编译动态库依赖的配方、包名和许可证见应用内的 Licenses 目录。WebView2 加载程序随 [Microsoft.Web.WebView2 1.0.3800.47](https://www.nuget.org/packages/Microsoft.Web.WebView2/1.0.3800.47) 的许可和声明一起提供。
+在装有 Cargo、Git、curl、tar 和 shasum 的 macOS 或 Linux 构建机上执行 `bash scripts/sources.sh`，归档当前提交、Cargo 依赖和校验过的上游原生库源码。预编译动态库依赖的配方、包名和许可证见应用内的 Licenses 目录。WebView2 加载程序随 [Microsoft.Web.WebView2 1.0.3800.47](https://www.nuget.org/packages/Microsoft.Web.WebView2/1.0.3800.47) 的许可和声明一起提供。
