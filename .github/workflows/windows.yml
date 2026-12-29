@@ -43,8 +43,9 @@ jobs:
         env:
           YAOPLAY_SMOKE_TEST: "1"
         run: |
-          Expand-Archive target/release/YaoPlay-v*-windows-x64.zip target/smoke
-          $app = Start-Process -FilePath target/smoke/YaoPlay.exe -PassThru
+          $smoke = Join-Path $env:RUNNER_TEMP 'yaoplay-smoke'
+          Expand-Archive target/release/YaoPlay-v*-windows-x64.zip $smoke
+          $app = Start-Process -FilePath (Join-Path $smoke 'YaoPlay.exe') -PassThru
           if (!$app.WaitForExit(45000)) {
             Get-Process YaoPlay,msedgewebview2 -ErrorAction SilentlyContinue |
               Format-Table Id, ProcessName, MainWindowTitle
