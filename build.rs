@@ -3,8 +3,10 @@ use std::{fs, process::Command};
 fn main() {
     println!("cargo:rerun-if-changed=native");
     println!("cargo:rerun-if-changed=windows/yaoplay.manifest");
+    println!("cargo:rerun-if-changed=windows/yaoplay.ico");
     println!("cargo:rerun-if-env-changed=PYTHON");
-    let built = Command::new("bash")
+    println!("cargo:rerun-if-env-changed=YAOPLAY_BASH");
+    let built = Command::new(std::env::var_os("YAOPLAY_BASH").unwrap_or_else(|| "bash".into()))
         .arg("native/build.sh")
         .status()
         .expect("需要 bash");

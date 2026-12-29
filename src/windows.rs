@@ -1,7 +1,8 @@
 use windows_sys::{
     Wdk::System::SystemServices::RtlGetVersion,
     Win32::{
-        Foundation::{ERROR_NOT_FOUND, GetLastError},
+        Foundation::{ERROR_INSUFFICIENT_BUFFER, ERROR_NOT_FOUND, GetLastError},
+        NetworkManagement::IpHelper::{GetIpAddrTable, MIB_IPADDRROW_XP, MIB_IPADDRTABLE},
         Security::Credentials::{
             CRED_PERSIST_LOCAL_MACHINE, CRED_TYPE_GENERIC, CREDENTIALW, CredDeleteW, CredFree,
             CredReadW, CredWriteW,
@@ -23,12 +24,43 @@ pub fn supported() -> bool {
 pub fn alert(message: &str) {
     let message: Vec<_> = message.encode_utf16().chain([0]).collect();
     unsafe {
-        MessageBoxW(std::ptr::null_mut(), message.as_ptr(), w!("YaoPlay"), MB_ICONERROR);
+        MessageBoxW(
+            std::ptr::null_mut(),
+            message.as_ptr(),
+            w!("YaoPlay"),
+            MB_ICONERROR,
+        );
+    }
+}
+
+pub fn ipv4_addresses(add: &mut impl FnMut(u32, u32)) {
+    let mut size = 0;
+    // IP Helper returns a count followed by a variable-size array in network byte order.
+    unsafe {
+        if GetIpAddrTable(std::ptr::null_mut(), &mut size, 0) != ERROR_INSUFFICIENT_BUFFER {
+            return;
+        }
+        let mut buffer = vec![
+            MIB_IPADDRTABLE::default();
+            (size as usize).div_ceil(size_of::<MIB_IPADDRTABLE>())
+        ];
+        let table = buffer.as_mut_ptr();
+        if GetIpAddrTable(table, &mut size, 0) != 0 {
+            return;
+        }
+        let rows = (&raw const (*table).table).cast::<MIB_IPADDRROW_XP>();
+        for row in std::slice::from_raw_parts(rows, (*table).dwNumEntries as usize) {
+            if row.dwAddr != 0 && row.dwBCastAddr != 0 {
+                add(row.dwAddr, row.dwMask);
+            }
+        }
     }
 }
 
 fn target(id: &str) -> Vec<u16> {
-    format!("app.yaoplay.desktop/{id}\0").encode_utf16().collect()
+    format!("app.yaoplay.desktop/{id}\0")
+        .encode_utf16()
+        .collect()
 }
 
 pub fn save_keys(id: &str, keys: &[u8; 32]) -> bool {

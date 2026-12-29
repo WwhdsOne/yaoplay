@@ -269,15 +269,15 @@
     "Não foi possível ler os ajustes do YaoPlay. Verifique as permissões do arquivo.",
     "Impossibile leggere le impostazioni di YaoPlay. Controlla i permessi del file."
   ],
-  "遥映配置已损坏，请检查 Application Support/YaoPlay/state.json。": [
-    "YaoPlay settings are corrupted. Check Application Support/YaoPlay/state.json.",
-    "YaoPlayの設定が壊れています。Application Support/YaoPlay/state.json を確認してください。",
-    "YaoPlay 설정이 손상되었습니다. Application Support/YaoPlay/state.json 파일을 확인하세요.",
-    "Les réglages de YaoPlay sont endommagés. Vérifiez le fichier Application Support/YaoPlay/state.json.",
-    "Die YaoPlay-Einstellungen sind beschädigt. Überprüfe die Datei Application Support/YaoPlay/state.json.",
-    "Los ajustes de YaoPlay están dañados. Comprueba el archivo Application Support/YaoPlay/state.json.",
-    "Os ajustes do YaoPlay estão corrompidos. Verifique o arquivo Application Support/YaoPlay/state.json.",
-    "Le impostazioni di YaoPlay sono danneggiate. Controlla il file Application Support/YaoPlay/state.json."
+  "遥映配置已损坏，请检查 YaoPlay 的 state.json 文件。": [
+    "YaoPlay settings are corrupted. Check state.json.",
+    "YaoPlayの設定が壊れています。state.json を確認してください。",
+    "YaoPlay 설정이 손상되었습니다. state.json 파일을 확인하세요.",
+    "Les réglages de YaoPlay sont endommagés. Vérifiez le fichier state.json.",
+    "Die YaoPlay-Einstellungen sind beschädigt. Überprüfe die Datei state.json.",
+    "Los ajustes de YaoPlay están dañados. Comprueba el archivo state.json.",
+    "Os ajustes do YaoPlay estão corrompidos. Verifique o arquivo state.json.",
+    "Le impostazioni di YaoPlay sono danneggiate. Controlla il file state.json."
   ],
   "无法保存遥映配置，请检查磁盘空间和目录权限。": [
     "Couldn’t save YaoPlay settings. Check free disk space and folder permissions.",
@@ -339,35 +339,35 @@
     "Falha no pareamento. Confira se o console está ligado e verifique o endereço IP, o ID da conta e o código de pareamento.",
     "Associazione non riuscita. Assicurati che la console sia accesa e controlla l’indirizzo IP, l’ID account e il codice di associazione."
   ],
-  "无法读取配对密钥，请允许钥匙串访问或重新配对。": [
-    "Couldn’t read the pairing key. Allow keychain access or pair the console again.",
-    "ペアリングキーを読み取れませんでした。キーチェーンへのアクセスを許可するか、もう一度ペアリングしてください。",
-    "페어링 키를 읽지 못했습니다. 키체인 접근을 허용하거나 다시 페어링하세요.",
-    "Impossible de lire la clé d’association. Autorisez l’accès au trousseau ou associez de nouveau la console.",
-    "Der Kopplungsschlüssel konnte nicht gelesen werden. Erlaube den Zugriff auf den Schlüsselbund oder kopple die Konsole erneut.",
-    "No se pudo leer la clave de vinculación. Permite el acceso al llavero o vuelve a vincular la consola.",
-    "Não foi possível ler a chave de pareamento. Permita o acesso às Chaves ou refaça o pareamento.",
-    "Impossibile leggere la chiave di associazione. Consenti l’accesso al portachiavi o associa di nuovo la console."
+  "无法读取配对密钥，请允许访问系统凭据或重新配对。": [
+    "Couldn’t read the pairing key. Allow access to system credentials or pair again.",
+    "ペアリングキーを読み取れません。システムの資格情報へのアクセスを許可するか、再登録してください。",
+    "페어링 키를 읽지 못했습니다. 시스템 자격 증명에 대한 접근을 허용하거나 다시 페어링하세요.",
+    "Clé introuvable. Autorisez l’accès aux identifiants du système ou réassociez la console.",
+    "Schlüssel nicht lesbar. Erlaube den Zugriff auf die Anmeldedaten oder kopple die Konsole erneut.",
+    "No se pudo leer la clave. Permite el acceso a las credenciales del sistema o vuelve a vincular la consola.",
+    "Não foi possível ler a chave. Autorize o acesso às credenciais ou pareie novamente.",
+    "Impossibile leggere la chiave. Consenti l’accesso alle credenziali o ripeti l’associazione."
   ],
-  "无法将配对密钥保存到 macOS 钥匙串。": [
-    "Couldn’t save the pairing key to the macOS keychain.",
-    "ペアリングキーをmacOSのキーチェーンに保存できませんでした。",
-    "페어링 키를 macOS 키체인에 저장하지 못했습니다.",
-    "Impossible d’enregistrer la clé d’association dans le trousseau de macOS.",
-    "Der Kopplungsschlüssel konnte nicht im macOS-Schlüsselbund gespeichert werden.",
-    "No se pudo guardar la clave de vinculación en el llavero de macOS.",
-    "Não foi possível salvar a chave de pareamento nas Chaves do macOS.",
-    "Impossibile salvare la chiave di associazione nel portachiavi di macOS."
+  "无法将配对密钥保存到系统凭据库。": [
+    "Couldn’t save the pairing key in the system credential store.",
+    "システムにペアリングキーを保存できません。",
+    "시스템에 페어링 키를 저장할 수 없습니다.",
+    "Impossible d’enregistrer la clé d’association dans le système.",
+    "Der Kopplungsschlüssel konnte nicht im System gespeichert werden.",
+    "No se pudo guardar la clave de vinculación en el sistema.",
+    "Não foi possível salvar a chave de pareamento no sistema.",
+    "Impossibile salvare la chiave di associazione nel sistema."
   ],
-  "无法删除钥匙串中的配对密钥。": [
-    "Couldn’t remove the pairing key from the keychain.",
-    "キーチェーンからペアリングキーを削除できませんでした。",
-    "키체인에서 페어링 키를 삭제하지 못했습니다.",
-    "Impossible de supprimer la clé d’association du trousseau.",
-    "Der Kopplungsschlüssel konnte nicht aus dem Schlüsselbund gelöscht werden.",
-    "No se pudo eliminar la clave de vinculación del llavero.",
-    "Não foi possível remover a chave de pareamento das Chaves.",
-    "Impossibile eliminare la chiave di associazione dal portachiavi."
+  "无法从系统凭据库删除配对密钥。": [
+    "Couldn’t delete the pairing key from the system credential store.",
+    "システムからペアリングキーを削除できません。",
+    "시스템에서 페어링 키를 삭제할 수 없습니다.",
+    "Impossible de supprimer la clé d’association du système.",
+    "Kopplungsschlüssel konnte nicht gelöscht werden.",
+    "No se pudo eliminar la clave de vinculación.",
+    "Não foi possível remover a chave de pareamento.",
+    "Impossibile rimuovere la chiave di associazione."
   ],
   "密钥与配置可能不同步，请重新配对。": [
     "The pairing key and settings may be out of sync. Pair the console again.",
@@ -379,14 +379,14 @@
     "A chave e os ajustes podem estar fora de sincronia. Faça o pareamento novamente.",
     "La chiave e le impostazioni potrebbero non corrispondere. Associa di nuovo la console."
   ],
-  "配对记录已移除，但无法清理钥匙串。": [
-    "The pairing was removed, but the key couldn’t be deleted from the keychain.",
-    "ペアリング情報は削除されましたが、キーチェーンからキーを削除できませんでした。",
-    "페어링 기록을 삭제했지만 키체인에서 키를 삭제하지 못했습니다.",
-    "L’association a été supprimée, mais sa clé n’a pas pu être retirée du trousseau.",
-    "Die Kopplung wurde entfernt, aber der Schlüssel konnte nicht aus dem Schlüsselbund gelöscht werden.",
-    "Se eliminó la vinculación, pero no se pudo borrar la clave del llavero.",
-    "O pareamento foi removido, mas não foi possível apagar a chave das Chaves.",
-    "L’associazione è stata rimossa, ma non è stato possibile eliminare la chiave dal portachiavi."
+  "配对记录已移除，但无法清理系统凭据。": [
+    "Pairing removed, but the system credential could not be deleted.",
+    "登録は解除されましたが、システムの資格情報は削除できませんでした。",
+    "페어링 기록은 삭제했지만 시스템 자격 증명을 삭제하지 못했습니다.",
+    "Association supprimée, mais la clé reste enregistrée dans le système.",
+    "Kopplung aufgehoben, aber die Anmeldedaten konnten nicht gelöscht werden.",
+    "Vinculación eliminada, pero no se pudieron borrar las credenciales.",
+    "Pareamento removido, mas não foi possível excluir as credenciais.",
+    "Associazione rimossa, ma non è stato possibile eliminare le credenziali."
   ]
 }

@@ -79,7 +79,8 @@ if [[ ${MSYSTEM:-} == UCRT64 ]]; then
         -lchiaki -lprotobuf-nanopb -ljerasure -lgf_complete \
         -lopus -lcurl -lcrypto -ljson-c -levent -lminiupnpc -lSDL2 -lavcodec -lavutil \
         -lws2_32 -lbcrypt -liphlpapi -lcrypt32 > "$out/flags"
-    echo '1 24 "windows/yaoplay.manifest"' | windres -J rc -O coff -o "$out/app.o"
+    printf '%s\n' '1 24 "windows/yaoplay.manifest"' '1 ICON "windows/yaoplay.ico"' \
+        | windres -J rc -O coff -o "$out/app.o"
     exit
 fi
 /usr/bin/libtool -static -o "$out/libchiaki.a" "$build"/{lib,third-party,third-party/nanopb,_deps/miniupnpc-build}/*.a

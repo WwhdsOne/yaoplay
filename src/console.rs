@@ -125,7 +125,11 @@ impl State {
         let mut options = fs::OpenOptions::new();
         #[cfg(unix)]
         std::os::unix::fs::OpenOptionsExt::mode(&mut options, 0o600);
-        let mut file = options.write(true).create_new(true).open(&tmp).map_err(|_| error)?;
+        let mut file = options
+            .write(true)
+            .create_new(true)
+            .open(&tmp)
+            .map_err(|_| error)?;
         let data = serde_json::to_vec_pretty(self).expect("serializable state");
         // Close the staged file before replacing it on Windows.
         let commit = || -> Result<(), String> {
@@ -226,7 +230,9 @@ impl Console {
         };
         #[cfg(windows)]
         let removed = crate::windows::delete_keys(id);
-        removed.then_some(()).ok_or_else(|| "无法从系统凭据库删除配对密钥。".into())
+        removed
+            .then_some(())
+            .ok_or_else(|| "无法从系统凭据库删除配对密钥。".into())
     }
 
     fn keys(&self) -> Result<[u8; 32], String> {

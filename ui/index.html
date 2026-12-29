@@ -42,7 +42,7 @@
     <div class="hero-text">
       <div class="eyebrow"><svg><use href="#pad"/></svg><span id="status">PS5 &nbsp; / &nbsp; PS4</span></div>
       <h1 id="title">连接你的主机</h1>
-      <p id="description">将主机与 Mac 接入同一网络，开启遥控游玩。</p>
+      <p id="description">将主机与电脑接入同一网络，开启遥控游玩。</p>
       <div class="actions" id="new"><button class="primary" id="discover"><svg><use href="#scan"/></svg>搜索主机</button><button class="secondary" id="add"><svg><use href="#plus"/></svg>手动添加</button></div>
       <div class="actions" id="paired" hidden><button class="primary" id="stream"><svg><use href="#play"/></svg>开始串流</button><button class="secondary" id="manage">管理主机<svg><use href="#arrow"/></svg></button></div>
     </div>
@@ -107,13 +107,14 @@
 <dialog id="guide" aria-labelledby="guide-title">
   <h2 id="guide-title">连接帮助</h2>
   <h3>01　开启遥控游玩</h3>
-  <p>让 Mac 与主机处于同一局域网，并允许遥映访问本地网络。搜索不到主机时，可以在主机的网络设置中查看 IP 地址，然后手动添加。</p>
+  <p>让电脑与主机处于同一局域网，并允许遥映访问本地网络。搜索不到主机时，可以在主机的网络设置中查看 IP 地址，然后手动添加。</p>
   <h3>02　获取账号 ID 和配对码</h3>
   <p>使用与你的主机用户对应的 PSN 账号 ID。可从已有的 Chiaki 配置中复制，或在电脑上运行 chiaki-ng 的 scripts/psn-account-id.py 获取。遥映无需 PSN 密码。</p>
   <p>PS5　设置 → 系统 → 遥控游玩 → 连接设备</p>
   <p>PS4　设置 → 遥控游玩连接设置 → 添加设备</p>
   <h3>03　配对并开始串流</h3>
   <p>输入屏幕上显示的 8 位数字。配对后，在「管理主机」中可唤醒待机主机。请先在主机的省电设置中允许待机时联网和通过网络启动。</p>
+  <p class="warning">遥映是非官方客户端，使用它可能带来账号或主机受限的风险。</p>
   <footer>遥映 YaoPlay　v@VERSION@　·　基于 chiaki-ng</footer>
 </dialog>
 <dialog id="keys" aria-labelledby="key-title">

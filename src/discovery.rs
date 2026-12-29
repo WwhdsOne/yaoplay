@@ -33,6 +33,14 @@ fn socket() -> io::Result<UdpSocket> {
 
 fn broadcasts() -> Vec<Ipv4Addr> {
     let mut ips = vec![Ipv4Addr::BROADCAST];
+    let mut add = |addr: u32, mask: u32| {
+        let ip = Ipv4Addr::from((addr | !mask).to_ne_bytes());
+        if mask.count_ones() < 31 && !ip.is_loopback() && !ips.contains(&ip) {
+            ips.push(ip);
+        }
+    };
+    #[cfg(windows)]
+    crate::windows::ipv4_addresses(&mut add);
     #[cfg(unix)]
     // SAFETY: getifaddrs owns each entry until freeifaddrs. Only read non-null IPv4 pairs.
     unsafe {
@@ -56,10 +64,7 @@ fn broadcasts() -> Vec<Ipv4Addr> {
                 let mask = (*entry.ifa_netmask.cast::<libc::sockaddr_in>())
                     .sin_addr
                     .s_addr;
-                let ip = Ipv4Addr::from((addr | !mask).to_ne_bytes());
-                if mask.count_ones() < 31 && !ips.contains(&ip) {
-                    ips.push(ip);
-                }
+                add(addr, mask);
             }
             libc::freeifaddrs(list);
         }
@@ -150,6 +155,9 @@ pub fn scan(target: Option<Ipv4Addr>) -> io::Result<Vec<Host>> {
             }
             Ok(_) => (),
             Err(e) if e.kind() == ErrorKind::Interrupted => continue,
+            // Winsock reports a closed UDP port for the other console model.
+            #[cfg(windows)]
+            Err(e) if e.kind() == ErrorKind::ConnectionReset => continue,
             Err(e) if matches!(e.kind(), ErrorKind::WouldBlock | ErrorKind::TimedOut) => break,
             Err(e) => return Err(e),
         }

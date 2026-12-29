@@ -112,7 +112,7 @@ function show(host) {
   $("status").textContent = host ? model(host) + "  /  " + t(status) : "PS5  /  PS4";
   $("title").textContent = host ? label(host) : t("连接你的主机");
   $("description").textContent = host ? [host.ip, live?.game].filter(Boolean).join("　·　")
-    : t("将主机与 Mac 接入同一网络，开启遥控游玩。");
+    : t("将主机与电脑接入同一网络，开启遥控游玩。");
 }
 
 async function wake(host, el) {
@@ -128,7 +128,7 @@ async function wake(host, el) {
 }
 
 function confirmRemoval(host) {
-  $("confirm-text").textContent = t("从本机移除「{name}」和钥匙串中的配对密钥？下次连接需要重新配对。").replace("{name}", () => label(host));
+  $("confirm-text").textContent = t("从这台电脑移除「{name}」和对应的配对密钥？下次连接需要重新配对。").replace("{name}", () => label(host));
   $("cancel").onclick = () => $("forget").close();
   $("remove").onclick = async () => {
     $("remove").disabled = true;
@@ -185,7 +185,7 @@ async function scan() {
     renderDevices();
     show(active);
     $("hint").textContent = nearby.length ? t("找到 {n} 台主机。").replace("{n}", nearby.length) :
-      t("未发现主机。请确认主机已开机、已开启遥控游玩，并与 Mac 位于同一局域网。也可以手动输入 IP 地址。");
+      t("未发现主机。请确认主机已开机、已开启遥控游玩，并与电脑位于同一局域网。也可以手动输入 IP 地址。");
   } catch (error) {
     $("hint").textContent = error;
   } finally {

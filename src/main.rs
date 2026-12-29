@@ -168,7 +168,9 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     let path = {
         if !windows::supported() {
             if !smoke {
-                windows::alert("YaoPlay 需要 Windows 10 或更高版本。\nYaoPlay requires Windows 10 or later.");
+                windows::alert(
+                    "YaoPlay 需要 Windows 10 或更高版本。\nYaoPlay requires Windows 10 or later.",
+                );
             }
             return Err("Unsupported Windows version".into());
         }
@@ -224,9 +226,12 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     #[cfg(target_os = "macos")]
     let builder = {
         use tao::platform::macos::WindowBuilderExtMacOS;
-        builder.with_title_hidden(true).with_titlebar_transparent(true)
+        builder
+            .with_title_hidden(true)
+            .with_titlebar_transparent(true)
     };
-    let window = builder.with_title("遥映 YaoPlay")
+    let window = builder
+        .with_title("遥映 YaoPlay")
         .with_theme(Some(Theme::Dark))
         .with_background_color((21, 22, 27, 255))
         .with_inner_size(LogicalSize::new(1040, 680))
@@ -255,8 +260,12 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         })
         .build(&window);
     #[cfg(windows)]
-    if let Err(e) = &webview && !smoke {
-        windows::alert(&format!("无法启动界面，请安装或更新 Microsoft Edge WebView2 Runtime。\nInstall or update Microsoft Edge WebView2 Runtime.\n{e}"));
+    if let Err(e) = &webview
+        && !smoke
+    {
+        windows::alert(&format!(
+            "无法启动界面，请安装或更新 Microsoft Edge WebView2 Runtime。\nInstall or update Microsoft Edge WebView2 Runtime.\n{e}"
+        ));
     }
     let webview = webview?;
 

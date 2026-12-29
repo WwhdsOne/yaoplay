@@ -19,15 +19,15 @@
   "查看帮助": ["View help", "ヘルプを見る", "도움말 보기", "Voir l’aide", "Hilfe anzeigen", "Ver ayuda", "Ver ajuda", "Mostra guida"],
   "连接帮助": ["Connection help", "接続ガイド", "연결 도움말", "Aide à la connexion", "Verbindungshilfe", "Ayuda de conexión", "Ajuda de conexão", "Guida alla connessione"],
   "01　开启遥控游玩": ["01　Enable Remote Play", "01　リモートプレイを有効にする", "01　리모트 플레이 활성화", "01　Activer la lecture à distance", "01　Remote Play aktivieren", "01　Activa el Uso a distancia", "01　Ative o Uso remoto", "01　Attiva la Riproduzione remota"],
-  "让 Mac 与主机处于同一局域网，并允许遥映访问本地网络。搜索不到主机时，可以在主机的网络设置中查看 IP 地址，然后手动添加。": [
-    "Connect your Mac and console to the same local network and allow YaoPlay to access it. If the console doesn’t appear, find its IP address in its network settings and add it manually.",
-    "Macと本体を同じネットワークに接続し、YaoPlayにローカルネットワークへのアクセスを許可してください。本体が見つからない場合は、本体のネットワーク設定でIPアドレスを確認し、手動で追加できます。",
-    "Mac과 본체를 같은 네트워크에 연결하고 YaoPlay의 로컬 네트워크 접근을 허용하세요. 본체가 검색되지 않으면 본체의 네트워크 설정에서 IP 주소를 확인해 직접 추가하세요.",
-    "Connectez votre Mac et votre console au même réseau local et autorisez YaoPlay à y accéder. Si la console n’apparaît pas, vérifiez son adresse IP dans ses paramètres réseau et ajoutez-la manuellement.",
-    "Verbinde deinen Mac und deine Konsole mit demselben lokalen Netzwerk und erlaube YaoPlay den Zugriff darauf. Falls die Konsole nicht angezeigt wird, sieh in ihren Netzwerkeinstellungen nach der IP-Adresse und füge sie manuell hinzu.",
-    "Conecta el Mac y la consola a la misma red local y permite que YaoPlay acceda a ella. Si la consola no aparece, busca su dirección IP en los ajustes de red de la consola y añádela manualmente.",
-    "Conecte o Mac e o console à mesma rede local e permita que o YaoPlay acesse essa rede. Se o console não aparecer, consulte o endereço IP nas configurações de rede do console e adicione-o manualmente.",
-    "Collega il Mac e la console alla stessa rete locale e consenti a YaoPlay di accedervi. Se la console non compare, cerca il suo indirizzo IP nelle impostazioni di rete della console e aggiungila manualmente."
+  "让电脑与主机处于同一局域网，并允许遥映访问本地网络。搜索不到主机时，可以在主机的网络设置中查看 IP 地址，然后手动添加。": [
+    "Connect your PC and console to the same local network and allow YaoPlay to access it. If the console doesn’t appear, find its IP address in its network settings and add it manually.",
+    "PCと本体を同じネットワークに接続し、YaoPlayにローカルネットワークへのアクセスを許可してください。本体が見つからない場合は、本体のネットワーク設定でIPアドレスを確認し、手動で追加できます。",
+    "PC와 본체를 같은 네트워크에 연결하고 YaoPlay의 로컬 네트워크 접근을 허용하세요. 본체가 검색되지 않으면 본체의 네트워크 설정에서 IP 주소를 확인해 직접 추가하세요.",
+    "Connectez votre PC et votre console au même réseau local et autorisez YaoPlay à y accéder. Si la console n’apparaît pas, vérifiez son adresse IP dans ses paramètres réseau et ajoutez-la manuellement.",
+    "Verbinde deinen PC und deine Konsole mit demselben lokalen Netzwerk und erlaube YaoPlay den Zugriff darauf. Falls die Konsole nicht angezeigt wird, sieh in ihren Netzwerkeinstellungen nach der IP-Adresse und füge sie manuell hinzu.",
+    "Conecta el PC y la consola a la misma red local y permite que YaoPlay acceda a ella. Si la consola no aparece, busca su dirección IP en los ajustes de red de la consola y añádela manualmente.",
+    "Conecte o PC e o console à mesma rede local e permita que o YaoPlay acesse essa rede. Se o console não aparecer, consulte o endereço IP nas configurações de rede do console e adicione-o manualmente.",
+    "Collega il PC e la console alla stessa rete locale e consenti a YaoPlay di accedervi. Se la console non compare, cerca il suo indirizzo IP nelle impostazioni di rete della console e aggiungila manualmente."
   ],
   "02　获取账号 ID 和配对码": [
     "02　Find your account ID and pairing code",
@@ -106,5 +106,6 @@
   "回车或空格　/　退格": ["Enter or Space　/　Backspace", "Enterまたはスペース　/　Backspace", "Enter 또는 스페이스　/　Backspace", "Entrée ou espace　/　Retour arrière", "Enter oder Leertaste　/　Rücktaste", "Intro o espacio　/　Retroceso", "Enter ou espaço　/　Backspace", "Invio o spazio　/　Backspace"],
   "选项 / 分享": ["Options / Share", "オプション / シェア", "옵션 / 공유", "Options / Partage", "Optionen / Teilen", "Opciones / Compartir", "Opções / Compartilhar", "Opzioni / Condividi"],
   "触摸板按下 / PS 键": ["Touchpad click / PS button", "タッチパッド押し込み / PSボタン", "터치패드 누르기 / PS 버튼", "Clic du pavé tactile / Touche PS", "Touchpad drücken / PS-Taste", "Pulsar panel táctil / Botón PS", "Pressionar touchpad / Botão PS", "Pressione touch pad / Tasto PS"],
-  "切换全屏 / 结束串流": ["Toggle full screen / End stream", "全画面切替 / ストリーミング終了", "전체 화면 전환 / 스트리밍 종료", "Plein écran / Arrêter le streaming", "Vollbild umschalten / Stream beenden", "Pantalla completa / Fin de transmisión", "Tela cheia / Encerrar transmissão", "Schermo intero / Termina streaming"]
+  "切换全屏 / 结束串流": ["Toggle full screen / End stream", "全画面切替 / ストリーミング終了", "전체 화면 전환 / 스트리밍 종료", "Plein écran / Arrêter le streaming", "Vollbild umschalten / Stream beenden", "Pantalla completa / Fin de transmisión", "Tela cheia / Encerrar transmissão", "Schermo intero / Termina streaming"],
+  "遥映是非官方客户端，使用它可能带来账号或主机受限的风险。": ["YaoPlay is unofficial. Using it may put your account or console at risk of restrictions.", "YaoPlay は非公式アプリです。利用によりアカウントや本体が制限される可能性があります。", "YaoPlay는 비공식 앱입니다. 사용 시 계정이나 콘솔이 제한될 수 있습니다.", "YaoPlay est un client non officiel. Son utilisation peut entraîner des restrictions sur votre compte ou votre console.", "YaoPlay ist ein inoffizieller Client. Die Nutzung kann zu Einschränkungen für dein Konto oder deine Konsole führen.", "YaoPlay es un cliente no oficial. Su uso puede conllevar restricciones en tu cuenta o consola.", "O YaoPlay é um aplicativo não oficial. Seu uso pode gerar restrições na conta ou no console.", "YaoPlay è un client non ufficiale. L’uso potrebbe comportare limitazioni per il tuo account o la console."]
 }

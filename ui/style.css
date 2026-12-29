@@ -5,7 +5,7 @@
   --orange: #ff7549;
   --muted: #aaaab5;
   --border: #35363e;
-  font: 15px/1.5 -apple-system, "PingFang SC", sans-serif;
+  font: 15px/1.5 -apple-system, "PingFang SC", "Segoe UI", "Microsoft YaHei UI", sans-serif;
   background: var(--ink);
   color: var(--paper);
   -webkit-user-select: none;
@@ -84,7 +84,7 @@ dialog h3 { font-size: 16px; margin-top: 20px; color: #ff9875 }
 footer { color: var(--muted); margin-top: 16px; font-size: 12px }
 #pair label { display: block; font-size: 14px; margin: 14px 0 0 }
 #pair input, #pair select { display: block; width: 100%; border-radius: 9px; background: var(--ink); font-size: 15px; margin-top: 5px; padding: 9px 12px; height: 40px }
-#pair-error { color: #ffa58c }
+#pair-error, .warning { color: #ffa58c }
 dl { display: grid; grid-template-columns: 1fr auto; margin-top: 18px; font-size: 14px }
 dt, dd, .device { padding: 9px 0; border-top: 1px solid var(--border) }
 dt { color: #c6c7cf }
