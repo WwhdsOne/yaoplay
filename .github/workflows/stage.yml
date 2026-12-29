@@ -39,6 +39,11 @@ jobs:
           unzip -q "YaoPlay-$TAG-macos-arm64.zip" 'YaoPlay.app/Contents/Resources/Licenses/Homebrew/*'
           python3 scripts/mac_sources.py YaoPlay.app/Contents/Resources/Licenses/Homebrew
           python3 scripts/windows_sources.py "target/release/YaoPlay-$TAG-windows-x64.zip" > "target/release/YaoPlay-$TAG-windows-sources.txt"
+          mkdir -p target/msys2
+          (cd target/msys2 && xargs -P4 -n1 curl -fsSLO --proto '=https' --connect-timeout 15 --max-time 180 --retry 3 < "../release/YaoPlay-$TAG-windows-sources.txt")
+          test "$(find target/msys2 -name '*.src.tar.zst' | wc -l)" -eq "$(wc -l < "target/release/YaoPlay-$TAG-windows-sources.txt")"
+          for src in target/msys2/*.src.tar.zst; do tar --zstd -tf "$src" >/dev/null; done
+          tar -cf "target/release/YaoPlay-$TAG-windows-dependencies.tar" -C target msys2
           bash scripts/sources.sh
           (cd target/release; sha256sum YaoPlay-*; cd ../..; sha256sum "YaoPlay-$TAG-macos-arm64.zip") > target/SHA256SUMS.txt
       - name: Upload to draft only
